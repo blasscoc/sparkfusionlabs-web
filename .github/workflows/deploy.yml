@@ -1,0 +1,64 @@
+name: Validate & Deploy Spark Fusion Labs
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-sparkfusionlabs
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Static & Security Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Validate JSON catalog & static hygiene
+        run: |
+          python3 -m json.tool public/data/ensembles.json > /dev/null
+          test -f public/.well-known/security.txt
+          test -f public/index.html
+          # Ensure zero inline script tags or external http(s) script/font/css links in HTML
+          ! grep -E '<script[^>]*>[^<]+' public/index.html
+          ! grep -E 'fonts\.googleapis\.com|cdn\.jsdelivr\.net|unpkg\.com' public/index.html public/styles.css
+
+  deploy:
+    name: Build & Deploy to GCP Cloud Run
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Authenticate to Google Cloud (Keyless OIDC)
+        uses: google-github-actions/auth@ba79af03959ebeac9769e648f473a284504d9193 # v2.1.10
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@e302b7b1395414b46482e467c72f058457910099 # v2.1.4
+
+      - name: Build container image via Cloud Build & deploy to Cloud Run
+        run: |
+          gcloud run deploy sparkfusionlabs-web \
+            --source . \
+            --project sparkfusion-labs \
+            --region us-central1 \
+            --allow-unauthenticated \
+            --port 8080 \
+            --cpu 1 \
+            --memory 256Mi \
+            --min-instances 0 \
+            --max-instances 5 \
+            --quiet
