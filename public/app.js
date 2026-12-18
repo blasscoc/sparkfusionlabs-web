@@ -60,26 +60,73 @@
     }
   });
 
-  /* ==================== 2. AMBIENT HERO BACKGROUND VIDEO SWITCHER ==================== */
+  /* ==================== 2. AMBIENT HERO AUTO-MIX PLAYLIST & SWITCHER ==================== */
   const heroVideo = document.getElementById("hero-video");
   const heroSrc = document.getElementById("hero-video-src");
-  const switchBtns = document.querySelectorAll(".switch-btn");
+  const loopBtns = Array.from(document.querySelectorAll(".switch-btn[data-video]"));
+  const autoMixBtn = document.getElementById("automix-btn");
 
-  switchBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const nextVideo = btn.dataset.video;
-      const nextPoster = btn.dataset.poster;
-      if (!nextVideo || !heroVideo || !heroSrc) return;
+  let autoMix = true;
+  let currentLoopIdx = 0;
 
-      switchBtns.forEach((b) => b.classList.remove("is-active"));
-      btn.classList.add("is-active");
+  function playHeroLoop(idx, fade = true) {
+    const btn = loopBtns[idx];
+    if (!btn || !heroVideo || !heroSrc) return;
+    currentLoopIdx = idx;
 
-      heroVideo.poster = nextPoster || heroVideo.poster;
+    loopBtns.forEach((b, i) => b.classList.toggle("is-active", i === idx));
+
+    const nextVideo = btn.dataset.video;
+    const nextPoster = btn.dataset.poster;
+
+    const doSwap = () => {
+      heroVideo.loop = !autoMix;
+      if (nextPoster) heroVideo.poster = nextPoster;
       heroSrc.src = nextVideo;
       heroVideo.load();
-      heroVideo.play().catch(() => {});
+      const finishFade = () => heroVideo.classList.remove("is-fading");
+      heroVideo.addEventListener("canplay", finishFade, { once: true });
+      heroVideo.play().then(finishFade).catch(finishFade);
+    };
+
+    if (fade) {
+      heroVideo.classList.add("is-fading");
+      window.setTimeout(doSwap, 260);
+    } else {
+      doSwap();
+    }
+  }
+
+  if (heroVideo) {
+    heroVideo.loop = false;
+    heroVideo.addEventListener("ended", () => {
+      if (autoMix && loopBtns.length > 1) {
+        const nextIdx = (currentLoopIdx + 1) % loopBtns.length;
+        playHeroLoop(nextIdx, true);
+      }
+    });
+  }
+
+  loopBtns.forEach((btn, idx) => {
+    btn.addEventListener("click", () => {
+      // Manual selection pins that loop until user re-enables AUTO-MIX
+      autoMix = false;
+      if (autoMixBtn) {
+        autoMixBtn.classList.remove("is-active");
+        autoMixBtn.setAttribute("aria-pressed", "false");
+      }
+      playHeroLoop(idx, true);
     });
   });
+
+  if (autoMixBtn) {
+    autoMixBtn.addEventListener("click", () => {
+      autoMix = !autoMix;
+      autoMixBtn.classList.toggle("is-active", autoMix);
+      autoMixBtn.setAttribute("aria-pressed", String(autoMix));
+      if (heroVideo) heroVideo.loop = !autoMix;
+    });
+  }
 
   /* ==================== 3. SCROLLYTELLING 3D FIELD SHOWCASE ==================== */
   const scrollySteps = Array.from(document.querySelectorAll(".scrolly-step"));
@@ -87,6 +134,7 @@
   const stageVideoSrc = document.getElementById("stage-video-src");
   const stageImg = document.getElementById("stage-img");
   const stageLabel = document.getElementById("stage-label");
+  const stageExpand = document.getElementById("stage-expand");
   const stageEl = document.getElementById("scrolly-stage");
   const progDots = Array.from(document.querySelectorAll(".prog-dot"));
 
@@ -101,6 +149,9 @@
     progDots.forEach((d, i) => d.classList.toggle("is-active", i === idx));
 
     if (stageLabel) stageLabel.textContent = step.dataset.label || "";
+    if (stageExpand) {
+      stageExpand.textContent = step.dataset.expandLabel || "CLICK TO EXPAND 4K";
+    }
 
     const kind = step.dataset.kind;
     const src = step.dataset.src || "";
@@ -158,20 +209,48 @@
     });
   });
 
-  /* Lightbox Trigger from Sticky Stage */
+  /* Lightbox Trigger from Sticky Stage (supports 4K images & 1080p HUD cinema videos!) */
   const lightbox = document.getElementById("lightbox");
   const lbImg = document.getElementById("lightbox-img");
+  const lbVid = document.getElementById("lightbox-video");
   const lbCap = document.getElementById("lightbox-caption");
   const lbClose = document.getElementById("lightbox-close");
 
+  function closeLightbox() {
+    if (lbVid) {
+      lbVid.pause();
+      lbVid.removeAttribute("src");
+      lbVid.load();
+      lbVid.hidden = true;
+    }
+    if (lightbox && lightbox.open) lightbox.close();
+  }
+
   function openActiveLightbox() {
     const step = scrollySteps[activeStepIdx];
-    if (!step || !lightbox || !lbImg) return;
-    const full = step.dataset.full || step.dataset.src || "";
+    if (!step || !lightbox) return;
+    const fullVid = step.dataset.fullVideo || "";
+    const fullImg = step.dataset.full || step.dataset.src || "";
     const cap = step.dataset.caption || "";
-    if (!full) return;
-    lbImg.src = full;
-    lbImg.alt = cap;
+
+    if (fullVid && lbVid && lbImg) {
+      lbImg.hidden = true;
+      lbVid.hidden = false;
+      lbVid.poster = step.dataset.poster || "";
+      lbVid.src = fullVid;
+      lbVid.load();
+      lbVid.play().catch(() => {});
+    } else if (fullImg && lbImg) {
+      if (lbVid) {
+        lbVid.pause();
+        lbVid.hidden = true;
+      }
+      lbImg.hidden = false;
+      lbImg.src = fullImg;
+      lbImg.alt = cap;
+    } else {
+      return;
+    }
     if (lbCap) lbCap.textContent = cap;
     lightbox.showModal();
   }
@@ -187,9 +266,15 @@
   }
 
   if (lbClose && lightbox) {
-    lbClose.addEventListener("click", () => lightbox.close());
+    lbClose.addEventListener("click", closeLightbox);
     lightbox.addEventListener("click", (ev) => {
-      if (ev.target === lightbox) lightbox.close();
+      if (ev.target === lightbox) closeLightbox();
+    });
+    lightbox.addEventListener("close", () => {
+      if (lbVid) {
+        lbVid.pause();
+        lbVid.hidden = true;
+      }
     });
   }
 
@@ -295,6 +380,7 @@
           m_pi_L: "m_pi L",
           sigma_3Q_gev_fm: "Baryon sigma_3Q",
           flux_tube_R_fm: "Flux-Tube R_tube [fm]",
+          string_breaking_rb_fm: "String Breaking r_b [fm]",
         };
         Object.entries(ens.observables).forEach(([k, v]) => {
           const item = el("div", "kv-item");

@@ -48,7 +48,6 @@
             class="hero-video"
             autoplay
             muted
-            loop
             playsinline
             preload="auto"
             poster="/media/hero-string-breaking.webp"
@@ -112,6 +111,9 @@
               <button type="button" class="switch-btn" data-video="/media/wilson-flow-bg.mp4" data-poster="/media/visual-qcd-vacuum.webp">
                 04 / Wilson Flow
               </button>
+              <button type="button" id="automix-btn" class="switch-btn switch-btn-mix is-active" aria-pressed="true" title="Automatically mix between all field animations">
+                AUTO-MIX
+              </button>
             </div>
           </div>
         </div>
@@ -138,17 +140,19 @@
                 data-src="/media/string-breaking-bg.mp4"
                 data-poster="/media/hero-string-breaking.webp"
                 data-full="/media/visual-string-breaking-4k.webp"
+                data-full-video="/media/string-breaking-1080p-hud.mp4"
+                data-expand-label="PLAY 1080P HUD CUT"
                 data-label="STUDY 01 / 05 — QCD STRING BREAKING: q-qbar PAIR CREATION & HADRONIZATION"
-                data-caption="First-principles dynamical Nf=2 string breaking driven by our 2x2 GEVP avoided level crossing (r_b = 1.81(15) fm, ΔE_min ≈ 62 MeV, baryon L_Y,b = 2.52 fm) and real measured 3D gluon clouds of the broken (QQq) heavy-light baryon and escaping (Q qbar) meson."
+                data-caption="End state: Escaping color-neutral heavy-light meson (Q_R q̄_R̄, red + cyan) on the left and recoiling doubly-heavy baryon (Q_B Q_G q_R) on the right, separated by empty zero-tension QCD vacuum (0.0 TONS, sin²θ = 100%). Measured r_b = 1.81(15) fm, ΔE_min ≈ 62 MeV."
               >
                 <span class="step-index">01 / STRING BREAKING</span>
                 <h3>Vacuum q&ndash;q&#x0304; Pair Creation &amp; Hadronization</h3>
                 <p>
-                  Pulling a valence quark past the avoided level crossing makes it energetically cheaper for the dynamical QCD vacuum to nucleate a real sea quark&ndash;antiquark pair. The 20-ton gluon flux tube snaps cleanly, dropping tension to zero as a free (Qq&#x0304;) meson escapes and a color-neutral (QQq) baryon recoils.
+                  Pulling a valence quark past the avoided level crossing spawns a real sea q&ndash;q&#x0304; pair from the QCD vacuum. The 20-ton flux tube snaps cleanly into empty zero-tension vacuum, leaving a free heavy&ndash;light meson (Q<sub>R</sub>q&#x0304;<sub>R&#x0304;</sub>) escaping on the left and a recoiling heavy&ndash;light baryon (Q<sub>B</sub>Q<sub>G</sub>q<sub>R</sub>) on the right.
                 </p>
                 <dl class="step-stats">
-                  <div><dt>Breaking r<sub>b</sub> / L<sub>Y,b</sub></dt><dd>1.81 fm / 2.52 fm</dd></div>
-                  <div><dt>GEVP Mixing Gap</dt><dd>&Delta;E<sub>min</sub> &approx; 62 MeV</dd></div>
+                  <div><dt>End State (0.0 Tons)</dt><dd>(Q<sub>R</sub>q&#x0304;<sub>R&#x0304;</sub>) + (Q<sub>B</sub>Q<sub>G</sub>q<sub>R</sub>)</dd></div>
+                  <div><dt>Measured r<sub>b</sub> / Gap</dt><dd>1.81 fm / &approx;62 MeV</dd></div>
                 </dl>
               </article>
 
@@ -159,6 +163,8 @@
                 data-src="/media/quark-pull-bg.mp4"
                 data-poster="/media/visual-quark-pull.webp"
                 data-full="/media/visual-quark-pull.webp"
+                data-full-video="/media/quark-pull-1080p-hud.mp4"
+                data-expand-label="PLAY 1080P HUD CUT"
                 data-label="STUDY 02 / 05 — BARYON Y-FLUX TUBE STRETCH (0.21 fm → 1.33 fm)"
                 data-caption="Baryon Y-Flux Tube stretched across 7 real dynamical separations from 0.21 fm compact core to 1.33 fm (L_Y = 2.29 fm, 2.86 GeV stored gluon energy). Measured string tension sigma_3Q = 1.25 GeV/fm (~20 metric tons)."
               >
@@ -240,7 +246,7 @@
               <div class="scrolly-stage" id="scrolly-stage" role="button" tabindex="0" aria-label="Expand current 4K study">
                 <div class="stage-topbar">
                   <span id="stage-label" class="stage-label">STUDY 01 / 05 — QCD STRING BREAKING: q-qbar PAIR CREATION &amp; HADRONIZATION</span>
-                  <span class="stage-expand">CLICK TO EXPAND 4K</span>
+                  <span id="stage-expand" class="stage-expand">PLAY 1080P HUD CUT</span>
                 </div>
                 <div class="stage-viewport">
                   <video
@@ -377,11 +383,12 @@
     </div>
   </footer>
 
-  <!-- Lightbox Modal for Full-Resolution 4K Studies -->
+  <!-- Lightbox Modal for Full-Resolution 4K Studies & 1080p HUD Cinema Cuts -->
   <dialog id="lightbox" class="lightbox" aria-label="Full resolution visual study">
     <div class="lightbox-inner">
       <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close preview">&times;</button>
       <img id="lightbox-img" src="" alt="">
+      <video id="lightbox-video" controls playsinline loop hidden></video>
       <p id="lightbox-caption" class="lightbox-caption"></p>
     </div>
   </dialog>

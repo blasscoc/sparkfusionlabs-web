@@ -207,6 +207,11 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   height: 100%;
   object-fit: cover;
   opacity: 0.80;
+  transition: opacity 420ms ease;
+}
+
+.hero-video.is-fading {
+  opacity: 0.08;
 }
 
 .hero-scrim {
@@ -406,6 +411,19 @@ h1 {
   background: var(--accent-soft);
   border-color: rgba(34, 211, 238, 0.4);
   color: var(--accent);
+}
+
+.switch-btn-mix {
+  margin-left: 4px;
+  border-left: 1px solid var(--border);
+  border-radius: 5px;
+  letter-spacing: 0.06em;
+}
+
+.switch-btn-mix.is-active {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #6ee7b7;
 }
 
 /* Sections */
@@ -976,12 +994,19 @@ h3 {
   color: var(--accent);
 }
 
-#lightbox-img {
+#lightbox-img,
+#lightbox-video {
   width: 100%;
   max-height: 76vh;
   object-fit: contain;
   display: block;
   border-radius: 4px;
+  background: #02040a;
+}
+
+#lightbox-img[hidden],
+#lightbox-video[hidden] {
+  display: none;
 }
 
 .lightbox-caption {
