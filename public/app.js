@@ -1,7 +1,66 @@
 (() => {
   "use strict";
 
-  /* 1. Ambient Hero Background Video Switcher */
+  /* ==================== 1. TAB / VIEW ROUTER (OVERVIEW vs CATALOG) ==================== */
+  const viewHome = document.getElementById("view-home");
+  const viewCatalog = document.getElementById("view-catalog");
+  const navTabs = document.querySelectorAll(".nav-tab[data-view-link]");
+
+  function setView(viewName, scrollTarget) {
+    const isCat = viewName === "catalog";
+    if (viewHome) viewHome.hidden = isCat;
+    if (viewCatalog) viewCatalog.hidden = !isCat;
+
+    navTabs.forEach((t) => {
+      t.classList.toggle("is-active", t.dataset.viewLink === (isCat ? "catalog" : "home"));
+    });
+
+    if (isCat) {
+      if (window.location.hash !== "#catalog") {
+        history.replaceState(null, "", "#catalog");
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } else {
+      if (scrollTarget) {
+        history.replaceState(null, "", scrollTarget);
+        const dest = document.querySelector(scrollTarget);
+        if (dest) dest.scrollIntoView({ behavior: "smooth" });
+      } else {
+        if (window.location.hash === "#catalog") {
+          history.replaceState(null, "", "#home");
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+  }
+
+  document.querySelectorAll("[data-view-link]").forEach((elLink) => {
+    elLink.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      setView(elLink.dataset.viewLink);
+    });
+  });
+
+  document.querySelectorAll("[data-home-anchor]").forEach((elAnchor) => {
+    elAnchor.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      setView("home", elAnchor.dataset.homeAnchor);
+    });
+  });
+
+  if (window.location.hash === "#catalog") {
+    setView("catalog");
+  }
+
+  window.addEventListener("hashchange", () => {
+    if (window.location.hash === "#catalog") {
+      setView("catalog");
+    } else if (viewCatalog && !viewCatalog.hidden) {
+      setView("home", window.location.hash || null);
+    }
+  });
+
+  /* ==================== 2. AMBIENT HERO BACKGROUND VIDEO SWITCHER ==================== */
   const heroVideo = document.getElementById("hero-video");
   const heroSrc = document.getElementById("hero-video-src");
   const switchBtns = document.querySelectorAll(".switch-btn");
@@ -22,7 +81,119 @@
     });
   });
 
-  /* 2. Gauge Field Catalog (System-Card Registry) */
+  /* ==================== 3. SCROLLYTELLING 3D FIELD SHOWCASE ==================== */
+  const scrollySteps = Array.from(document.querySelectorAll(".scrolly-step"));
+  const stageVideo = document.getElementById("stage-video");
+  const stageVideoSrc = document.getElementById("stage-video-src");
+  const stageImg = document.getElementById("stage-img");
+  const stageLabel = document.getElementById("stage-label");
+  const stageEl = document.getElementById("scrolly-stage");
+  const progDots = Array.from(document.querySelectorAll(".prog-dot"));
+
+  let activeStepIdx = 0;
+
+  function activateStep(idx) {
+    const step = scrollySteps[idx];
+    if (!step) return;
+    activeStepIdx = idx;
+
+    scrollySteps.forEach((s, i) => s.classList.toggle("is-active", i === idx));
+    progDots.forEach((d, i) => d.classList.toggle("is-active", i === idx));
+
+    if (stageLabel) stageLabel.textContent = step.dataset.label || "";
+
+    const kind = step.dataset.kind;
+    const src = step.dataset.src || "";
+    const poster = step.dataset.poster || "";
+
+    if (kind === "video" && stageVideo && stageVideoSrc && stageImg) {
+      stageImg.classList.remove("is-shown");
+      if (stageVideoSrc.getAttribute("src") !== src) {
+        stageVideo.poster = poster;
+        stageVideoSrc.setAttribute("src", src);
+        stageVideo.load();
+      }
+      stageVideo.classList.add("is-shown");
+      stageVideo.play().catch(() => {});
+    } else if (stageImg && stageVideo) {
+      stageVideo.classList.remove("is-shown");
+      stageVideo.pause();
+      if (stageImg.getAttribute("src") !== src) {
+        stageImg.setAttribute("src", src);
+      }
+      stageImg.alt = step.dataset.caption || "Measured Lattice QCD visualization";
+      stageImg.classList.add("is-shown");
+    }
+  }
+
+  if ("IntersectionObserver" in window && scrollySteps.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const idx = Number(entry.target.dataset.step);
+            if (!Number.isNaN(idx) && idx !== activeStepIdx) {
+              activateStep(idx);
+            }
+          }
+        });
+      },
+      { rootMargin: "-35% 0px -45% 0px", threshold: 0.05 }
+    );
+    scrollySteps.forEach((step) => observer.observe(step));
+  }
+
+  scrollySteps.forEach((step, idx) => {
+    step.addEventListener("click", () => activateStep(idx));
+  });
+
+  progDots.forEach((dot) => {
+    dot.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const idx = Number(dot.dataset.jump);
+      if (!Number.isNaN(idx) && scrollySteps[idx]) {
+        activateStep(idx);
+        scrollySteps[idx].scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+  });
+
+  /* Lightbox Trigger from Sticky Stage */
+  const lightbox = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lightbox-img");
+  const lbCap = document.getElementById("lightbox-caption");
+  const lbClose = document.getElementById("lightbox-close");
+
+  function openActiveLightbox() {
+    const step = scrollySteps[activeStepIdx];
+    if (!step || !lightbox || !lbImg) return;
+    const full = step.dataset.full || step.dataset.src || "";
+    const cap = step.dataset.caption || "";
+    if (!full) return;
+    lbImg.src = full;
+    lbImg.alt = cap;
+    if (lbCap) lbCap.textContent = cap;
+    lightbox.showModal();
+  }
+
+  if (stageEl) {
+    stageEl.addEventListener("click", openActiveLightbox);
+    stageEl.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        openActiveLightbox();
+      }
+    });
+  }
+
+  if (lbClose && lightbox) {
+    lbClose.addEventListener("click", () => lightbox.close());
+    lightbox.addEventListener("click", (ev) => {
+      if (ev.target === lightbox) lightbox.close();
+    });
+  }
+
+  /* ==================== 4. GAUGE FIELD CATALOG (CATALOG TAB) ==================== */
   const catalogBody = document.getElementById("catalog-body");
   const catalogMeta = document.getElementById("catalog-meta");
   const filterBtns = document.querySelectorAll(".filter-btn");
@@ -173,29 +344,4 @@
         catalogBody.appendChild(tr);
       }
     });
-
-  /* 3. Lightbox Modal for 4K Research Visuals */
-  const lightbox = document.getElementById("lightbox");
-  const lbImg = document.getElementById("lightbox-img");
-  const lbCap = document.getElementById("lightbox-caption");
-  const lbClose = document.getElementById("lightbox-close");
-
-  document.querySelectorAll(".visual-card").forEach((card) => {
-    card.addEventListener("click", () => {
-      const full = card.dataset.full;
-      const cap = card.dataset.caption || "";
-      if (!lightbox || !lbImg || !full) return;
-      lbImg.src = full;
-      lbImg.alt = cap;
-      if (lbCap) lbCap.textContent = cap;
-      lightbox.showModal();
-    });
-  });
-
-  if (lbClose && lightbox) {
-    lbClose.addEventListener("click", () => lightbox.close());
-    lightbox.addEventListener("click", (ev) => {
-      if (ev.target === lightbox) lightbox.close();
-    });
-  }
 })();

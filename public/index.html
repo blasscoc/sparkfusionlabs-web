@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Spark Fusion Labs — First-Principles Dynamical Lattice QCD</title>
-  <meta name="description" content="Spark Fusion Labs: First-principles dynamical Lattice QCD gauge field ensembles, 3D non-perturbative gluon flux-tube visualization, and frontier GPU simulation. Site under construction.">
+  <title>Spark Fusion Labs — Modernizing Non-Perturbative QCD for the GPU Era</title>
+  <meta name="description" content="Spark Fusion Labs: Modernizing non-perturbative Lattice QCD for the GPU era — dynamical gluon flux-tube tomography, 4D vacuum topology, and open gauge field archives.">
   <meta property="og:title" content="Spark Fusion Labs">
-  <meta property="og:description" content="Simulating the strong nuclear force from first principles — dynamical 32⁴ Nf=2 Lattice QCD gauge catalog and 4K volumetric visuals.">
+  <meta property="og:description" content="Modernizing non-perturbative QCD for the GPU era — real first-principles 3D gluon flux tubes, 4D dynamical vacuum topology, and gauge field catalog.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sparkfusionlabs.com">
   <meta property="og:image" content="https://sparkfusionlabs.com/media/og-card.jpg">
@@ -18,16 +18,18 @@
   <!-- Fixed Minimal Header -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Spark Fusion Labs Home">
+      <a href="#home" class="brand" data-view-link="home" aria-label="Spark Fusion Labs Home">
         <img src="/favicon.svg" alt="" class="brand-mark" width="24" height="24">
         <span class="brand-name">SPARK FUSION LABS</span>
       </a>
+
       <nav class="nav" aria-label="Primary">
-        <a href="#mission">Mission</a>
-        <a href="#catalog">Gauge Catalog</a>
-        <a href="#visuals">Visuals</a>
-        <a href="#security">Security</a>
+        <button type="button" class="nav-tab is-active" data-view-link="home">Overview</button>
+        <button type="button" class="nav-tab" data-view-link="catalog">Catalog</button>
+        <a href="#visuals" class="nav-link" data-home-anchor="#visuals">Visuals</a>
+        <a href="#about" class="nav-link" data-home-anchor="#about">About</a>
       </nav>
+
       <div class="status-badge" role="status">
         <span class="status-dot" aria-hidden="true"></span>
         <span>UNDER CONSTRUCTION</span>
@@ -36,262 +38,300 @@
   </header>
 
   <main id="top">
-    <!-- Full-Bleed Cinematic Hero with Real Dynamical QCD Video Background -->
-    <section class="hero" aria-label="Hero">
-      <div class="hero-media" aria-hidden="true">
-        <video
-          id="hero-video"
-          class="hero-video"
-          autoplay
-          muted
-          loop
-          playsinline
-          preload="auto"
-          poster="/media/hero-poster.webp"
-        >
-          <source id="hero-video-src" src="/media/quark-pull-bg.mp4" type="video/mp4">
-        </video>
-        <div class="hero-scrim"></div>
-      </div>
-
-      <div class="container hero-content">
-        <div class="hero-copy">
-          <p class="eyebrow">FIRST-PRINCIPLES QUANTUM CHROMODYNAMICS &bull; REAL 32<sup>4</sup> N<sub>f</sub>=2 GAUGE FIELDS</p>
-          <h1>Simulating the Strong Force from First Principles.</h1>
-          <p class="lead">
-            Dynamical Lattice QCD gauge field generation, non-perturbative 3D gluon flux-tube
-            tomography, and high-density GPU simulation on desktop exascale-class silicon.
-          </p>
-          <div class="hero-actions">
-            <a href="#catalog" class="btn btn-primary">Explore Gauge Catalog</a>
-            <a href="#visuals" class="btn btn-ghost">4K Field Studies</a>
-          </div>
-          <p class="construction-note">
-            <span class="mono-tag">v0.1 PREVIEW</span>
-            Site &amp; public ILDG download API are actively under construction. All visuals and observables shown below are measured directly from live dynamical gauge configurations.
-          </p>
+    <!-- ==================== HOME VIEW ==================== -->
+    <div id="view-home" class="view-pane is-visible">
+      <!-- Full-Bleed Cinematic Hero with Real Dynamical QCD Video Background -->
+      <section class="hero" aria-label="Hero">
+        <div class="hero-media" aria-hidden="true">
+          <video
+            id="hero-video"
+            class="hero-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            poster="/media/hero-poster.webp"
+          >
+            <source id="hero-video-src" src="/media/quark-pull-bg.mp4" type="video/mp4">
+          </video>
+          <div class="hero-scrim"></div>
         </div>
 
-        <!-- Minimal Frontier-Lab Ambient Video Switcher -->
-        <div class="hero-bar">
-          <div class="hero-metrics">
-            <div class="metric">
-              <span class="metric-label">ACTIVE ENSEMBLE</span>
-              <span class="metric-value">32<sup>4</sup> N<sub>f</sub>=2</span>
+        <div class="container hero-content">
+          <div class="hero-copy">
+            <p class="eyebrow">SPARK FUSION LABS &bull; FIRST-PRINCIPLES LATTICE QCD</p>
+            <h1>Modernizing Non-Perturbative QCD for the GPU Era.</h1>
+            <p class="lead">
+              Real dynamical gauge field ensembles, continuous Wilson gradient flow, and
+              first-principles 3D gluon flux-tube tomography engineered for next-generation
+              GPU architectures.
+            </p>
+            <div class="hero-actions">
+              <a href="#visuals" class="btn btn-primary">Explore 3D Field Studies</a>
+              <button type="button" class="btn btn-ghost" data-view-link="catalog">Gauge Field Catalog</button>
             </div>
-            <div class="metric">
-              <span class="metric-label">LATTICE SPACING</span>
-              <span class="metric-value">0.0951(8) fm</span>
-            </div>
-            <div class="metric">
-              <span class="metric-label">Y-STRING TENSION</span>
-              <span class="metric-value">1.25 GeV/fm</span>
-            </div>
-            <div class="metric">
-              <span class="metric-label">CONFIGS ARCHIVED</span>
-              <span class="metric-value">459+</span>
-            </div>
+            <p class="construction-note">
+              <span class="mono-tag">UNDER CONSTRUCTION</span>
+              Active research preview. All volumetric fields and observables below are computed directly from dynamical Lattice QCD configurations.
+            </p>
           </div>
 
-          <div class="bg-switcher" role="group" aria-label="Background simulation selector">
-            <span class="switcher-label">FIELD LOOP</span>
-            <button type="button" class="switch-btn is-active" data-video="/media/quark-pull-bg.mp4" data-poster="/media/hero-poster.webp">
-              01 / Quark Pull
-            </button>
-            <button type="button" class="switch-btn" data-video="/media/vacuum-4d-bg.mp4" data-poster="/media/visual-qcd-vacuum.webp">
-              02 / 4D Vacuum
-            </button>
-            <button type="button" class="switch-btn" data-video="/media/wilson-flow-bg.mp4" data-poster="/media/visual-qcd-vacuum.webp">
-              03 / Wilson Flow
-            </button>
+          <!-- Minimal Ambient Field Loop Switcher -->
+          <div class="hero-bar">
+            <div class="hero-metrics">
+              <div class="metric">
+                <span class="metric-label">DYNAMICS</span>
+                <span class="metric-value">Full N<sub>f</sub>=2 QCD</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Y-STRING TENSION</span>
+                <span class="metric-value">1.25 GeV/fm</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">TUBE RADIUS</span>
+                <span class="metric-value">0.21 fm</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">ARCHIVE STATUS</span>
+                <span class="metric-value">459+ Configs</span>
+              </div>
+            </div>
+
+            <div class="bg-switcher" role="group" aria-label="Background simulation selector">
+              <span class="switcher-label">FIELD LOOP</span>
+              <button type="button" class="switch-btn is-active" data-video="/media/quark-pull-bg.mp4" data-poster="/media/hero-poster.webp">
+                01 / Quark Pull
+              </button>
+              <button type="button" class="switch-btn" data-video="/media/vacuum-4d-bg.mp4" data-poster="/media/visual-qcd-vacuum.webp">
+                02 / 4D Vacuum
+              </button>
+              <button type="button" class="switch-btn" data-video="/media/wilson-flow-bg.mp4" data-poster="/media/visual-qcd-vacuum.webp">
+                03 / Wilson Flow
+              </button>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Mission / Research Pillar Grid -->
-    <section id="mission" class="section border-top">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">01 / RESEARCH PROGRAM</p>
-          <h2>Modernizing Non-Perturbative QCD for the GPU Era</h2>
-          <p class="section-sub">
-            Extending classic baryon flux-tube and topological vacuum studies (Bissey, Cao, Kitson, Signal, Leinweber, Lasscock &amp; Williams, <em>Phys. Rev. D</em> 76, 114512) from 2006 quenched lattices to full dynamical N<sub>f</sub>=2 gauge ensembles with continuous Wilson gradient flow.
-          </p>
-        </div>
-
-        <div class="pillar-grid">
-          <article class="pillar-card">
-            <span class="pillar-num">01</span>
-            <h3>Dynamical Gauge Generation</h3>
-            <p>
-              Four independent Hasenbusch-preconditioned HMC Markov chains running continuously on unified-memory GPU silicon, validated via gradient-flow scales (&radic;t<sub>0</sub>, w<sub>0</sub>) and Sommer scale r<sub>0</sub>.
-            </p>
-          </article>
-          <article class="pillar-card">
-            <span class="pillar-num">02</span>
-            <h3>3D Flux-Tube Tomography</h3>
-            <p>
-              Full-volume 32<sup>4</sup> cuFFT cross-correlation across six orientations (~2.4B spacetime samples) resolving dynamic T&rarr;Y Fermat-junction relaxation, chromoelectric dominance, and universal string width R<sub>tube</sub> = 0.21 fm.
-            </p>
-          </article>
-          <article class="pillar-card">
-            <span class="pillar-num">03</span>
-            <h3>Open Gauge Archive &amp; Compression</h3>
-            <p>
-              Manifold-preserving SU(3) gauge compression and reproducible ILDG-aligned metadata registries designed to make dynamical QCD ensembles accessible beyond national supercomputing centers.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Gauge Field Catalog (System-Card Registry) -->
-    <section id="catalog" class="section border-top">
-      <div class="container">
-        <div class="section-head section-head-row">
-          <div>
-            <p class="eyebrow">02 / GAUGE FIELD CATALOG</p>
-            <h2>Dynamical Ensemble Registry</h2>
+      <!-- Scrollytelling Section: Measured 3D Gluon & Vacuum Structure -->
+      <section id="visuals" class="section border-top scrolly-section">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">FIRST-PRINCIPLES VISUALIZATION</p>
+            <h2>Measured 3D Gluon &amp; Vacuum Structure</h2>
             <p class="section-sub">
-              System-card metadata for our active and planned Lattice QCD ensembles. Public download endpoints and SHA-256 manifests are currently under construction.
+              Zero synthetic fields. Scroll through each study to follow real non-perturbative QCD structures extracted via cubic B-spline Marching Tetrahedra with exact analytical gradient normals.
             </p>
           </div>
-          <div class="filter-group" role="group" aria-label="Filter ensembles">
-            <button type="button" class="filter-btn is-active" data-filter="all">All</button>
-            <button type="button" class="filter-btn" data-filter="active">Active Production</button>
-            <button type="button" class="filter-btn" data-filter="planned">Planned / R&amp;D</button>
-          </div>
-        </div>
 
-        <div class="catalog-banner">
-          <span class="mono-tag mono-tag-amber">UNDER CONSTRUCTION</span>
-          <span id="catalog-meta" class="catalog-meta">Loading ensemble manifest&hellip;</span>
-        </div>
+          <div class="scrolly-layout">
+            <!-- Left Column: Narrative Scroll Chapters -->
+            <div class="scrolly-steps">
+              <article
+                class="scrolly-step is-active"
+                data-step="0"
+                data-kind="video"
+                data-src="/media/quark-pull-bg.mp4"
+                data-poster="/media/visual-quark-pull.webp"
+                data-full="/media/visual-quark-pull.webp"
+                data-label="STUDY 01 / 04 — BARYON Y-FLUX TUBE STRETCH (0.21 fm → 1.33 fm)"
+                data-caption="Baryon Y-Flux Tube stretched across 7 real dynamical separations from 0.21 fm compact core to 1.33 fm (L_Y = 2.29 fm, 2.86 GeV stored gluon energy). Measured string tension sigma_3Q = 1.25 GeV/fm (~20 metric tons)."
+              >
+                <span class="step-index">01 / LINEAR CONFINEMENT</span>
+                <h3>Pulling Quarks Apart: Y-String Under 20-Ton Tension</h3>
+                <p>
+                  As three valence quarks are pulled radially apart from 0.21 fm to 1.33 fm, the compact gluon fireball stretches and locks into three narrow chromoelectric flux tubes meeting at 120&deg; at the Fermat&ndash;Torricelli junction.
+                </p>
+                <dl class="step-stats">
+                  <div><dt>Separation r<sub>qq</sub></dt><dd>0.21 &rarr; 1.33 fm</dd></div>
+                  <div><dt>String Tension</dt><dd>1.25 GeV/fm (~20 t)</dd></div>
+                </dl>
+              </article>
 
-        <div class="table-wrap">
-          <table class="catalog-table">
-            <thead>
-              <tr>
-                <th>Ensemble ID</th>
-                <th>Action / N<sub>f</sub></th>
-                <th>Geometry</th>
-                <th>&beta; / &kappa;</th>
-                <th>a [fm]</th>
-                <th>m<sub>&pi;</sub> [MeV]</th>
-                <th>Configs</th>
-                <th>Status</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody id="catalog-body">
-              <tr>
-                <td colspan="9" class="table-loading">Loading gauge field catalog&hellip;</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+              <article
+                class="scrolly-step"
+                data-step="1"
+                data-kind="video"
+                data-src="/media/vacuum-4d-bg.mp4"
+                data-poster="/media/visual-qcd-vacuum.webp"
+                data-full="/media/visual-qcd-vacuum.webp"
+                data-label="STUDY 02 / 04 — THE LIVING DYNAMICAL QCD VACUUM (WILSON FLOW tf = 1.60)"
+                data-caption="Real dynamical Nf=2 QCD vacuum topological charge density under continuous Lüscher RK3 Wilson Gradient Flow (t_f = 1.60, sqrt(8 t_f) = 0.34 fm, Q_tot = +7.03). Cyan: instantons (q > 0); Amber: anti-instantons (q < 0)."
+              >
+                <span class="step-index">02 / TOPOLOGICAL VACUUM</span>
+                <h3>The Living Dynamical QCD Vacuum</h3>
+                <p>
+                  Modernizing the classic CSSM vacuum visualizations with full dynamical sea quarks and continuous L&uuml;scher RK3 Wilson Gradient Flow. Instantons (cyan, q &gt; 0) and anti-instantons (amber, q &lt; 0) boil continuously through periodic 4D Euclidean time.
+                </p>
+                <dl class="step-stats">
+                  <div><dt>Flow Scale &radic;8t<sub>f</sub></dt><dd>0.34 fm</dd></div>
+                  <div><dt>Topological Charge</dt><dd>Q<sub>tot</sub> = +7.03</dd></div>
+                </dl>
+              </article>
 
-    <!-- 4K Research Visuals Showcase -->
-    <section id="visuals" class="section border-top">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">03 / FIRST-PRINCIPLES VISUALIZATION</p>
-          <h2>Measured 3D Gluon &amp; Vacuum Structure</h2>
-          <p class="section-sub">
-            Zero synthetic fields. Every isosurface below is extracted via cubic B-spline Marching Tetrahedra with exact analytical gradient normals from our 32<sup>4</sup> N<sub>f</sub>=2 configurations. Click any study to inspect at full resolution.
-          </p>
-        </div>
+              <article
+                class="scrolly-step"
+                data-step="2"
+                data-kind="image"
+                data-src="/media/visual-meson-baryon.webp"
+                data-full="/media/visual-meson-baryon.webp"
+                data-label="STUDY 03 / 04 — UNIVERSAL CONFINEMENT: MESON DIPOLE VS. BARYON Y-JUNCTION"
+                data-caption="Side-by-side 3D comparison at identical physical intensity thresholds: Meson Q-Qbar dipole (0.95 fm, R_tube = 0.212(4) fm, 77.8 sigma) vs. Baryon QQQ Y-junction (0.97 fm equilateral triangle, R_tube = 0.208(16) fm) across 386 dynamical Nf=2 configs."
+              >
+                <span class="step-index">03 / UNIVERSAL FLUX TUBE</span>
+                <h3>Meson Dipole vs. Baryon Y-Junction</h3>
+                <p>
+                  Rendered at identical physical action-suppression thresholds, each arm of the three-quark baryon Y-string exhibits the exact same transverse profile and energy density as the two-quark meson dipole—agreeing within 0.25&sigma;.
+                </p>
+                <dl class="step-stats">
+                  <div><dt>Meson R<sub>tube</sub></dt><dd>0.212(4) fm</dd></div>
+                  <div><dt>Baryon R<sub>tube</sub></dt><dd>0.208(16) fm</dd></div>
+                </dl>
+              </article>
 
-        <div class="visual-grid">
-          <figure class="visual-card" data-full="/media/visual-quark-pull.webp" data-caption="Baryon Y-Flux Tube stretched to r_qq = 1.33 fm (L_Y = 2.29 fm, 2.86 GeV stored gluon energy) across a 7-separation dynamical 32^4 Nf=2 sweep. Measured string tension sigma_3Q = 1.25 GeV/fm (~20 metric tons).">
-            <div class="visual-frame">
-              <img src="/media/visual-quark-pull.webp" alt="3D electric-cyan baryon Y-shaped gluon flux tube stretched to 1.33 fm above its holographic floor heatmap" loading="lazy">
+              <article
+                class="scrolly-step"
+                data-step="3"
+                data-kind="image"
+                data-src="/media/visual-physics-proof.webp"
+                data-full="/media/visual-physics-proof.webp"
+                data-label="STUDY 04 / 04 — MODERNIZED BISSEY ET AL. QUANTITATIVE VERIFICATION"
+                data-caption="Quantitative verification across 386 dynamical Nf=2 configs (16-block jackknife over 4 independent HMC chains): (a) T-shape source relaxing to 120-degree Y-string, (b) T vs Y axial profiles, (c) universal Gaussian cross-section, (d) 64.8 sigma chromoelectric dominance."
+              >
+                <span class="step-index">04 / QUANTITATIVE PROOF</span>
+                <h3>Dynamic T&rarr;Y Relaxation &amp; Chromoelectric Dominance</h3>
+                <p>
+                  Even when initialized with a biased T-shaped spatial connector, Euclidean time evolution dynamically relaxes the gluon field to the 120&deg; Fermat point—accompanied by 64.8&sigma; chromoelectric field dominance (&minus;C<sub>E&sup2;</sub> &gt; &minus;C<sub>B&sup2;</sub>).
+                </p>
+                <dl class="step-stats">
+                  <div><dt>T&rarr;Y Fermat Peak</dt><dd>9.3&sigma; / 10.5&sigma;</dd></div>
+                  <div><dt>Chromoelectric Midpoint</dt><dd>64.8&sigma;</dd></div>
+                </dl>
+              </article>
             </div>
-            <figcaption>
-              <div class="fig-meta">FIG 01 &bull; 7-SEPARATION SWEEP &bull; 32<sup>4</sup> N<sub>f</sub>=2</div>
-              <h3>Pulling Quarks Apart: Y-String Under 20-Ton Tension</h3>
-              <p>Four nested action-suppression isosurfaces (&minus;C<sub>S</sub>) stretched from 0.21 fm fireball to 1.33 fm 120&deg; Fermat junction.</p>
-            </figcaption>
-          </figure>
 
-          <figure class="visual-card" data-full="/media/visual-qcd-vacuum.webp" data-caption="The Living Dynamical Nf=2 QCD Vacuum inside a (3.04 fm)^3 periodic box under continuous Lüscher RK3 Wilson Gradient Flow (t_f = 1.60, sqrt(8 t_f) = 0.34 fm, Q_tot = +7.03). Cyan: instantons (q > 0); Amber: anti-instantons (q < 0).">
-            <div class="visual-frame">
-              <img src="/media/visual-qcd-vacuum.webp" alt="3D topological charge density of a 32^4 dynamical Nf=2 QCD vacuum showing cyan instantons and amber anti-instantons inside a 3.04 fm wireframe cube" loading="lazy">
+            <!-- Right Column: Sticky Cinema Stage -->
+            <div class="scrolly-stage-col">
+              <div class="scrolly-stage" id="scrolly-stage" role="button" tabindex="0" aria-label="Expand current 4K study">
+                <div class="stage-topbar">
+                  <span id="stage-label" class="stage-label">STUDY 01 / 04 — BARYON Y-FLUX TUBE STRETCH (0.21 fm &rarr; 1.33 fm)</span>
+                  <span class="stage-expand">CLICK TO EXPAND 4K</span>
+                </div>
+                <div class="stage-viewport">
+                  <video
+                    id="stage-video"
+                    class="stage-media is-shown"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    poster="/media/visual-quark-pull.webp"
+                  >
+                    <source id="stage-video-src" src="/media/quark-pull-bg.mp4" type="video/mp4">
+                  </video>
+                  <img
+                    id="stage-img"
+                    class="stage-media"
+                    src="/media/visual-meson-baryon.webp"
+                    alt="Measured 3D Lattice QCD visualization"
+                  >
+                </div>
+                <div class="stage-progress">
+                  <span class="prog-dot is-active" data-jump="0"></span>
+                  <span class="prog-dot" data-jump="1"></span>
+                  <span class="prog-dot" data-jump="2"></span>
+                  <span class="prog-dot" data-jump="3"></span>
+                </div>
+              </div>
             </div>
-            <figcaption>
-              <div class="fig-meta">FIG 02 &bull; WILSON GRADIENT FLOW t<sub>f</sub> = 1.60</div>
-              <h3>The Living Dynamical QCD Vacuum</h3>
-              <p>Topological instantons (cyan, q &gt; 0) and anti-instantons (amber, q &lt; 0) resolved via continuous RK3 flow.</p>
-            </figcaption>
-          </figure>
-
-          <figure class="visual-card" data-full="/media/visual-meson-baryon.webp" data-caption="Side-by-side 3D comparison at identical physical intensity thresholds: Meson Q-Qbar dipole (0.95 fm, R_tube = 0.212(4) fm, 77.8 sigma) vs. Baryon QQQ Y-junction (0.97 fm equilateral triangle, R_tube = 0.208(16) fm) across 386 dynamical Nf=2 configs.">
-            <div class="visual-frame">
-              <img src="/media/visual-meson-baryon.webp" alt="Side-by-side 3D comparison of a meson quark-antiquark flux tube and a three-quark baryon Y-junction flux tube" loading="lazy">
-            </div>
-            <figcaption>
-              <div class="fig-meta">FIG 03 &bull; 386 CONFIGS &bull; IDENTICAL INTENSITY CALIBRATION</div>
-              <h3>Universal Confinement: Meson vs. Baryon</h3>
-              <p>Baryon Y-arm radius (0.208 fm) matches the meson dipole (0.212 fm) within 0.25&sigma; under matched physical thresholds.</p>
-            </figcaption>
-          </figure>
-
-          <figure class="visual-card" data-full="/media/visual-physics-proof.webp" data-caption="Quantitative verification across 386 dynamical 32^4 Nf=2 configs (16-block jackknife over 4 HMC chains): (a) T-shape source relaxing to 120-degree Y-string, (b) T vs Y axial profiles, (c) universal baryon/meson Gaussian cross-section, (d) chromoelectric (-C_E2) dominance over chromomagnetic (-C_B2) screening.">
-            <div class="visual-frame">
-              <img src="/media/visual-physics-proof.webp" alt="Four-panel quantitative Lattice QCD physics verification plots showing T-to-Y relaxation, transverse Gaussian widths, and chromoelectric dominance" loading="lazy">
-            </div>
-            <figcaption>
-              <div class="fig-meta">FIG 04 &bull; 16-BLOCK JACKKNIFE &bull; 4 INDEPENDENT HMC CHAINS</div>
-              <h3>Modernized Bissey et al. Quantitative Verification</h3>
-              <p>Dynamic T&rarr;Y relaxation, universal transverse Gaussian profile, and 64.8&sigma; chromoelectric field dominance.</p>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- Security & Operational Posture -->
-    <section id="security" class="section border-top">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">04 / INFRASTRUCTURE &amp; SECURITY POSTURE</p>
-          <h2>Hardened Static Architecture</h2>
-          <p class="section-sub">
-            Engineered with defense-in-depth from day one: minimal static attack surface, cryptographic DNS, strict browser isolation, and keyless CI/CD provenance.
-          </p>
-        </div>
-
-        <div class="sec-grid">
-          <div class="sec-item">
-            <span class="sec-key">RUNTIME</span>
-            <span class="sec-val">Zero backend / read-only unprivileged container (UID 101), GET/HEAD only</span>
-          </div>
-          <div class="sec-item">
-            <span class="sec-key">HEADERS</span>
-            <span class="sec-val">Strict CSP (default-src &apos;self&apos;, zero inline scripts), HSTS preload, XFO DENY, COOP/CORP</span>
-          </div>
-          <div class="sec-item">
-            <span class="sec-key">DNS &amp; TLS</span>
-            <span class="sec-val">DNSSEC signed zone, strict CAA allowlist (pki.goog / letsencrypt.org), TLS 1.3</span>
-          </div>
-          <div class="sec-item">
-            <span class="sec-key">ANTI-SPOOFING</span>
-            <span class="sec-val">SPF &minus;all, DMARC p=reject (strict alignment), null DKIM lock until mail activation</span>
-          </div>
-          <div class="sec-item">
-            <span class="sec-key">SUPPLY CHAIN</span>
-            <span class="sec-val">Self-hosted WOFF2 fonts, zero external CDNs/trackers, keyless GitHub OIDC deploy</span>
-          </div>
-          <div class="sec-item">
-            <span class="sec-key">DISCLOSURE</span>
-            <span class="sec-val"><a href="/.well-known/security.txt">/.well-known/security.txt</a> (RFC 9116)</span>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <!-- Bottom About Section -->
+      <section id="about" class="section border-top about-section">
+        <div class="container">
+          <div class="about-grid">
+            <div>
+              <p class="eyebrow">ABOUT SPARK FUSION LABS</p>
+              <h2>Bringing First-Principles QCD Out of the Supercomputer Silo.</h2>
+            </div>
+            <div class="about-body">
+              <p>
+                <strong>Spark Fusion Labs</strong> is an independent computational physics research initiative advancing dynamical Lattice Quantum Chromodynamics, GPU-native Markov Chain Monte Carlo algorithms, gauge-field compression, and cinema-grade scientific visualization.
+              </p>
+              <p>
+                Our visual and physics program directly modernizes the landmark baryon flux-tube and topological vacuum studies of <em>Bissey, Cao, Kitson, Signal, Leinweber, Lasscock &amp; Williams</em> (<em>Phys. Rev. D</em> 76, 114512)—moving from 2006 quenched lattices to full dynamical sea-quark gauge ensembles, continuous L&uuml;scher Wilson gradient flow, and full-volume cuFFT field tomography running on compact unified-memory GPU systems.
+              </p>
+              <div class="about-cta-row">
+                <button type="button" class="btn btn-ghost" data-view-link="catalog">Inspect Gauge Field Catalog &rarr;</button>
+                <a href="https://github.com/blasscoc/sparkfusionlabs-web" class="btn btn-ghost" rel="noopener noreferrer">GitHub Repository</a>
+              </div>
+              <p class="about-status">
+                <span class="mono-tag mono-tag-amber">UNDER CONSTRUCTION</span>
+                Public ensemble downloads, reproducible analysis notebooks, and technical notes are being staged for release.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== CATALOG TAB VIEW ==================== -->
+    <div id="view-catalog" class="view-pane" hidden>
+      <section class="section catalog-page">
+        <div class="container">
+          <div class="catalog-breadcrumb">
+            <button type="button" class="back-link" data-view-link="home">&larr; Back to Overview</button>
+            <span class="mono-tag mono-tag-amber">UNDER CONSTRUCTION</span>
+          </div>
+
+          <div class="section-head section-head-row">
+            <div>
+              <p class="eyebrow">GAUGE FIELD CATALOG</p>
+              <h1>Dynamical Ensemble Registry</h1>
+              <p class="section-sub">
+                System-card metadata for our active production and planned Lattice QCD ensembles. Public ILDG / LIME download endpoints and SHA-256 manifests are currently under construction.
+              </p>
+            </div>
+            <div class="filter-group" role="group" aria-label="Filter ensembles">
+              <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+              <button type="button" class="filter-btn" data-filter="active">Active Production</button>
+              <button type="button" class="filter-btn" data-filter="planned">Planned / R&amp;D</button>
+            </div>
+          </div>
+
+          <div class="catalog-banner">
+            <span class="mono-tag mono-tag-amber">PREVIEW MANIFEST</span>
+            <span id="catalog-meta" class="catalog-meta">Loading ensemble manifest&hellip;</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="catalog-table">
+              <thead>
+                <tr>
+                  <th>Ensemble ID</th>
+                  <th>Action / N<sub>f</sub></th>
+                  <th>Geometry</th>
+                  <th>&beta; / &kappa;</th>
+                  <th>a [fm]</th>
+                  <th>m<sub>&pi;</sub> [MeV]</th>
+                  <th>Configs</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="catalog-body">
+                <tr>
+                  <td colspan="9" class="table-loading">Loading gauge field catalog&hellip;</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer border-top">
@@ -304,14 +344,15 @@
         <span class="mono-muted">SITE UNDER CONSTRUCTION</span>
       </div>
       <div class="footer-links">
+        <button type="button" class="footer-tab-link" data-view-link="catalog">Catalog</button>
         <a href="https://github.com/blasscoc/sparkfusionlabs-web" rel="noopener noreferrer">GitHub</a>
-        <a href="/data/ensembles.json">Catalog JSON</a>
+        <a href="/data/ensembles.json">Manifest JSON</a>
         <a href="/.well-known/security.txt">security.txt</a>
       </div>
     </div>
   </footer>
 
-  <!-- Lightbox Modal for 4K Visual Studies -->
+  <!-- Lightbox Modal for Full-Resolution 4K Studies -->
   <dialog id="lightbox" class="lightbox" aria-label="Full resolution visual study">
     <div class="lightbox-inner">
       <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close preview">&times;</button>
