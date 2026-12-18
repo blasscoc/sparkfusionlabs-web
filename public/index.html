@@ -51,9 +51,9 @@
             loop
             playsinline
             preload="auto"
-            poster="/media/hero-poster.webp"
+            poster="/media/hero-string-breaking.webp"
           >
-            <source id="hero-video-src" src="/media/quark-pull-bg.mp4" type="video/mp4">
+            <source id="hero-video-src" src="/media/string-breaking-bg.mp4" type="video/mp4">
           </video>
           <div class="hero-scrim"></div>
         </div>
@@ -89,25 +89,28 @@
                 <span class="metric-value">1.25 GeV/fm</span>
               </div>
               <div class="metric">
-                <span class="metric-label">TUBE RADIUS</span>
-                <span class="metric-value">0.21 fm</span>
+                <span class="metric-label">BREAKING DIST r<sub>b</sub></span>
+                <span class="metric-value">1.81 fm</span>
               </div>
               <div class="metric">
                 <span class="metric-label">ARCHIVE STATUS</span>
-                <span class="metric-value">459+ Configs</span>
+                <span class="metric-value">489+ Configs</span>
               </div>
             </div>
 
             <div class="bg-switcher" role="group" aria-label="Background simulation selector">
               <span class="switcher-label">FIELD LOOP</span>
-              <button type="button" class="switch-btn is-active" data-video="/media/quark-pull-bg.mp4" data-poster="/media/hero-poster.webp">
-                01 / Quark Pull
+              <button type="button" class="switch-btn is-active" data-video="/media/string-breaking-bg.mp4" data-poster="/media/hero-string-breaking.webp">
+                01 / String Breaking
+              </button>
+              <button type="button" class="switch-btn" data-video="/media/quark-pull-bg.mp4" data-poster="/media/hero-poster.webp">
+                02 / Quark Pull
               </button>
               <button type="button" class="switch-btn" data-video="/media/vacuum-4d-bg.mp4" data-poster="/media/visual-qcd-vacuum.webp">
-                02 / 4D Vacuum
+                03 / 4D Vacuum
               </button>
               <button type="button" class="switch-btn" data-video="/media/wilson-flow-bg.mp4" data-poster="/media/visual-qcd-vacuum.webp">
-                03 / Wilson Flow
+                04 / Wilson Flow
               </button>
             </div>
           </div>
@@ -132,13 +135,34 @@
                 class="scrolly-step is-active"
                 data-step="0"
                 data-kind="video"
+                data-src="/media/string-breaking-bg.mp4"
+                data-poster="/media/hero-string-breaking.webp"
+                data-full="/media/visual-string-breaking-4k.webp"
+                data-label="STUDY 01 / 05 — QCD STRING BREAKING: q-qbar PAIR CREATION & HADRONIZATION"
+                data-caption="First-principles dynamical Nf=2 string breaking driven by our 2x2 GEVP avoided level crossing (r_b = 1.81(15) fm, ΔE_min ≈ 62 MeV, baryon L_Y,b = 2.52 fm) and real measured 3D gluon clouds of the broken (QQq) heavy-light baryon and escaping (Q qbar) meson."
+              >
+                <span class="step-index">01 / STRING BREAKING</span>
+                <h3>Vacuum q&ndash;q&#x0304; Pair Creation &amp; Hadronization</h3>
+                <p>
+                  Pulling a valence quark past the avoided level crossing makes it energetically cheaper for the dynamical QCD vacuum to nucleate a real sea quark&ndash;antiquark pair. The 20-ton gluon flux tube snaps cleanly, dropping tension to zero as a free (Qq&#x0304;) meson escapes and a color-neutral (QQq) baryon recoils.
+                </p>
+                <dl class="step-stats">
+                  <div><dt>Breaking r<sub>b</sub> / L<sub>Y,b</sub></dt><dd>1.81 fm / 2.52 fm</dd></div>
+                  <div><dt>GEVP Mixing Gap</dt><dd>&Delta;E<sub>min</sub> &approx; 62 MeV</dd></div>
+                </dl>
+              </article>
+
+              <article
+                class="scrolly-step"
+                data-step="1"
+                data-kind="video"
                 data-src="/media/quark-pull-bg.mp4"
                 data-poster="/media/visual-quark-pull.webp"
                 data-full="/media/visual-quark-pull.webp"
-                data-label="STUDY 01 / 04 — BARYON Y-FLUX TUBE STRETCH (0.21 fm → 1.33 fm)"
+                data-label="STUDY 02 / 05 — BARYON Y-FLUX TUBE STRETCH (0.21 fm → 1.33 fm)"
                 data-caption="Baryon Y-Flux Tube stretched across 7 real dynamical separations from 0.21 fm compact core to 1.33 fm (L_Y = 2.29 fm, 2.86 GeV stored gluon energy). Measured string tension sigma_3Q = 1.25 GeV/fm (~20 metric tons)."
               >
-                <span class="step-index">01 / LINEAR CONFINEMENT</span>
+                <span class="step-index">02 / LINEAR CONFINEMENT</span>
                 <h3>Pulling Quarks Apart: Y-String Under 20-Ton Tension</h3>
                 <p>
                   As three valence quarks are pulled radially apart from 0.21 fm to 1.33 fm, the compact gluon fireball stretches and locks into three narrow chromoelectric flux tubes meeting at 120&deg; at the Fermat&ndash;Torricelli junction.
@@ -151,15 +175,15 @@
 
               <article
                 class="scrolly-step"
-                data-step="1"
+                data-step="2"
                 data-kind="video"
                 data-src="/media/vacuum-4d-bg.mp4"
                 data-poster="/media/visual-qcd-vacuum.webp"
                 data-full="/media/visual-qcd-vacuum.webp"
-                data-label="STUDY 02 / 04 — THE LIVING DYNAMICAL QCD VACUUM (WILSON FLOW tf = 1.60)"
+                data-label="STUDY 03 / 05 — THE LIVING DYNAMICAL QCD VACUUM (WILSON FLOW tf = 1.60)"
                 data-caption="Real dynamical Nf=2 QCD vacuum topological charge density under continuous Lüscher RK3 Wilson Gradient Flow (t_f = 1.60, sqrt(8 t_f) = 0.34 fm, Q_tot = +7.03). Cyan: instantons (q > 0); Amber: anti-instantons (q < 0)."
               >
-                <span class="step-index">02 / TOPOLOGICAL VACUUM</span>
+                <span class="step-index">03 / TOPOLOGICAL VACUUM</span>
                 <h3>The Living Dynamical QCD Vacuum</h3>
                 <p>
                   Modernizing the classic CSSM vacuum visualizations with full dynamical sea quarks and continuous L&uuml;scher RK3 Wilson Gradient Flow. Instantons (cyan, q &gt; 0) and anti-instantons (amber, q &lt; 0) boil continuously through periodic 4D Euclidean time.
@@ -172,14 +196,14 @@
 
               <article
                 class="scrolly-step"
-                data-step="2"
+                data-step="3"
                 data-kind="image"
                 data-src="/media/visual-meson-baryon.webp"
                 data-full="/media/visual-meson-baryon.webp"
-                data-label="STUDY 03 / 04 — UNIVERSAL CONFINEMENT: MESON DIPOLE VS. BARYON Y-JUNCTION"
+                data-label="STUDY 04 / 05 — UNIVERSAL CONFINEMENT: MESON DIPOLE VS. BARYON Y-JUNCTION"
                 data-caption="Side-by-side 3D comparison at identical physical intensity thresholds: Meson Q-Qbar dipole (0.95 fm, R_tube = 0.212(4) fm, 77.8 sigma) vs. Baryon QQQ Y-junction (0.97 fm equilateral triangle, R_tube = 0.208(16) fm) across 386 dynamical Nf=2 configs."
               >
-                <span class="step-index">03 / UNIVERSAL FLUX TUBE</span>
+                <span class="step-index">04 / UNIVERSAL FLUX TUBE</span>
                 <h3>Meson Dipole vs. Baryon Y-Junction</h3>
                 <p>
                   Rendered at identical physical action-suppression thresholds, each arm of the three-quark baryon Y-string exhibits the exact same transverse profile and energy density as the two-quark meson dipole—agreeing within 0.25&sigma;.
@@ -192,21 +216,21 @@
 
               <article
                 class="scrolly-step"
-                data-step="3"
+                data-step="4"
                 data-kind="image"
-                data-src="/media/visual-physics-proof.webp"
-                data-full="/media/visual-physics-proof.webp"
-                data-label="STUDY 04 / 04 — MODERNIZED BISSEY ET AL. QUANTITATIVE VERIFICATION"
-                data-caption="Quantitative verification across 386 dynamical Nf=2 configs (16-block jackknife over 4 independent HMC chains): (a) T-shape source relaxing to 120-degree Y-string, (b) T vs Y axial profiles, (c) universal Gaussian cross-section, (d) 64.8 sigma chromoelectric dominance."
+                data-src="/media/visual-gevp-string-breaking.webp"
+                data-full="/media/visual-gevp-string-breaking.webp"
+                data-label="STUDY 05 / 05 — 2×2 GEVP AVOIDED LEVEL CROSSING &amp; BROKEN HADRON CLOUDS"
+                data-caption="First-principles dynamical Nf=2 verification across 48 independent configs: static-light meson aM_B = 0.860(43), heavy-light baryon aM_QQq(4a) = 1.40(30), 2x2 GEVP avoided crossing at r_b = 1.81(15) fm, ground-state mixing flip sin^2(theta), and real 3D gluon density before vs. after snap."
               >
-                <span class="step-index">04 / QUANTITATIVE PROOF</span>
-                <h3>Dynamic T&rarr;Y Relaxation &amp; Chromoelectric Dominance</h3>
+                <span class="step-index">05 / QUANTITATIVE GEVP PROOF</span>
+                <h3>2&times;2 GEVP Avoided Crossing &amp; Mixing Flip</h3>
                 <p>
-                  Even when initialized with a biased T-shaped spatial connector, Euclidean time evolution dynamically relaxes the gluon field to the 120&deg; Fermat point—accompanied by 64.8&sigma; chromoelectric field dominance (&minus;C<sub>E&sup2;</sub> &gt; &minus;C<sub>B&sup2;</sub>).
+                  Direct QUDA propagator measurements on our dynamical N<sub>f</sub>=2 ensemble resolve the static&ndash;light meson mass aM<sub>B</sub> = 0.860(43), heavy&ndash;light baryon mass, &gt;10&sigma; off-diagonal mixing correlator C<sub>12</sub>(r,T), and real 3D gluon clouds before and after string breaking.
                 </p>
                 <dl class="step-stats">
-                  <div><dt>T&rarr;Y Fermat Peak</dt><dd>9.3&sigma; / 10.5&sigma;</dd></div>
-                  <div><dt>Chromoelectric Midpoint</dt><dd>64.8&sigma;</dd></div>
+                  <div><dt>Static&ndash;Light aM<sub>B</sub></dt><dd>0.860(43)</dd></div>
+                  <div><dt>Mixing Signal C<sub>12</sub></dt><dd>&gt;12&sigma; (r &le; 1.24 fm)</dd></div>
                 </dl>
               </article>
             </div>
@@ -215,7 +239,7 @@
             <div class="scrolly-stage-col">
               <div class="scrolly-stage" id="scrolly-stage" role="button" tabindex="0" aria-label="Expand current 4K study">
                 <div class="stage-topbar">
-                  <span id="stage-label" class="stage-label">STUDY 01 / 04 — BARYON Y-FLUX TUBE STRETCH (0.21 fm &rarr; 1.33 fm)</span>
+                  <span id="stage-label" class="stage-label">STUDY 01 / 05 — QCD STRING BREAKING: q-qbar PAIR CREATION &amp; HADRONIZATION</span>
                   <span class="stage-expand">CLICK TO EXPAND 4K</span>
                 </div>
                 <div class="stage-viewport">
@@ -226,9 +250,9 @@
                     muted
                     loop
                     playsinline
-                    poster="/media/visual-quark-pull.webp"
+                    poster="/media/hero-string-breaking.webp"
                   >
-                    <source id="stage-video-src" src="/media/quark-pull-bg.mp4" type="video/mp4">
+                    <source id="stage-video-src" src="/media/string-breaking-bg.mp4" type="video/mp4">
                   </video>
                   <img
                     id="stage-img"
@@ -242,6 +266,7 @@
                   <span class="prog-dot" data-jump="1"></span>
                   <span class="prog-dot" data-jump="2"></span>
                   <span class="prog-dot" data-jump="3"></span>
+                  <span class="prog-dot" data-jump="4"></span>
                 </div>
               </div>
             </div>

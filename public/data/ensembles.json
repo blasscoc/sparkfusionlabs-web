@@ -1,7 +1,7 @@
 {
-  "catalog_version": "0.1.0-preview",
+  "catalog_version": "0.2.0-preview",
   "status": "UNDER CONSTRUCTION — PUBLIC DOWNLOAD API PENDING",
-  "updated_utc": "2026-12-18T01:10:00Z",
+  "updated_utc": "2026-12-18T07:50:00Z",
   "ensembles": [
     {
       "id": "SFL-32x4-W2-b56k156",
@@ -15,7 +15,7 @@
       "kappa": "0.1560",
       "a_fm": "0.0951(8)",
       "m_pi_mev": "927(8)",
-      "configs_saved": "459+ (4 independent HMC chains)",
+      "configs_saved": "489+ (4 independent HMC chains)",
       "bc": "Periodic (all 4 directions)",
       "integrator": "Hasenbusch 2-level HMC (τ = 1.0, Δtraj = 10)",
       "hardware": "NVIDIA DGX Spark (GB10)",
@@ -28,9 +28,10 @@
         "a_m_pcac": "0.06750(13)",
         "m_pi_L": "14.30(2)",
         "sigma_3Q_gev_fm": "1.25 (~20 metric tons)",
-        "flux_tube_R_fm": "0.212(4) meson / 0.208(16) baryon"
+        "flux_tube_R_fm": "0.212(4) meson / 0.208(16) baryon",
+        "string_breaking_rb_fm": "1.81(15) meson / 2.52 baryon L_Y,b (aM_B = 0.860(43))"
       },
-      "notes": "Primary dynamical Nf=2 benchmark ensemble used for modernized Bissey et al. 3D baryon Y-flux-tube measurements (386 configs, ~2.4B spacetime samples) and continuous Wilson-flow 4D topological vacuum visualization.",
+      "notes": "Primary dynamical Nf=2 benchmark ensemble used for modernized Bissey et al. 3D baryon Y-flux-tube measurements (386 configs, ~2.4B spacetime samples), 2x2 GEVP dynamical string breaking (48 independent configs, r_b = 1.81(15) fm), and continuous Wilson-flow 4D topological vacuum visualization.",
       "download_status": "Private archival in progress — ILDG / LIME checksum release under construction."
     },
     {
